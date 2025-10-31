@@ -1,0 +1,25 @@
+class Solution {
+public:
+    int leastInterval(vector<char>& tasks, int n) {
+        int counts[26] = {0};
+
+        for (char task : tasks) {
+            counts[task - 'A']++;
+        }
+
+        sort(counts, counts + 26);
+
+        int maxCount = counts[25];
+        int idleSlots = (maxCount - 1) * n;
+
+        for (int i = 24; i >= 0; i--) {
+            idleSlots -= min(counts[i], maxCount - 1);
+        }
+
+        if (idleSlots > 0) {
+            return tasks.size() + idleSlots;
+        } else {
+            return tasks.size();
+        }
+    }
+};
